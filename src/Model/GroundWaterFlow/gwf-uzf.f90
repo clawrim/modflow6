@@ -792,6 +792,13 @@ contains
         call read_value_or_time_series_adv(text, i, jj, bndElem, this%packName, &
                                            'BND', this%tsManager, this%iprpak, &
                                            'SINF')
+        ! XXX: for coupling with VIC, we need to pass infiltration from VIC as
+        ! state before each time step because SINF is read from the input file
+        ! and passed to setdatafinf() to update FINF, making it impossible to
+        ! inject FINF using the BMI without heavy file I/O
+        this%sinf(i) = this%uzfobj%finf(i)
+        ! end of XXX
+
         !
         ! -- PET
         call this%parser%GetStringCaps(text)
