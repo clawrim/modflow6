@@ -796,7 +796,7 @@ contains
         ! state before each time step because SINF is read from the input file
         ! and passed to setdatafinf() to update FINF, making it impossible to
         ! inject FINF using the BMI without heavy file I/O
-        this%sinf(i) = this%uzfobj%finf(i)
+        this%sinf_pvar(i) = this%uzfobj%finf(i)
         ! end of XXX
 
         !
